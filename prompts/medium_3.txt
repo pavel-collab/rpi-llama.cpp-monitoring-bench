@@ -1,0 +1,9 @@
+You are a helpful AI assistant. Here is some context about space exploration:
+
+The Moon has been humanity's primary target for space exploration since the 1960s. The Apollo program successfully landed 12 astronauts on the lunar surface between 1969 and 1972. Modern lunar missions focus on establishing sustainable presence, with plans for lunar bases that could support scientific research and serve as stepping stones for deeper space exploration. The Moon's resources, including water ice in permanently shadowed craters, could be crucial for future missions.
+
+Mars exploration has intensified with multiple rovers, orbiters, and landers studying the planet's geology, atmosphere, and potential for past or present life. The planet's similarities to Earth make it a prime candidate for human colonization. Challenges include the 6-9 month journey, radiation exposure, extreme temperatures, and the need for in-situ resource utilization to produce water, oxygen, and fuel from Martian materials.
+
+Asteroid mining represents a potential trillion-dollar industry, with asteroids containing valuable metals and water resources. Near-Earth asteroids are more accessible than the Moon in terms of energy requirements. Companies and space agencies are developing technologies for prospecting, extraction, and processing of asteroid materials. This could revolutionize space exploration economics and provide resources for deep space missions.
+
+Based on this information, write a comprehensive analysis comparing the scientific value, economic potential, and technical feasibility of lunar bases, Mars colonization, and asteroid mining. Consider timeframes, required technologies, and strategic importance for humanity's future in space.

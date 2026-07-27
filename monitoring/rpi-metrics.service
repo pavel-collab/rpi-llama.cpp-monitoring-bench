@@ -1,0 +1,21 @@
+# systemd unit для непрерывного снятия RPi-метрик в textfile collector.
+# Ставится НА Raspberry Pi. Пишет rpi_metrics.prom каждые 5 секунд,
+# откуда их забирает node_exporter.
+#   sudo cp scripts/rpi_textfile_collector.sh /usr/local/bin/
+#   sudo chmod +x /usr/local/bin/rpi_textfile_collector.sh
+#   sudo cp rpi-metrics.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now rpi-metrics
+[Unit]
+Description=RPi vcgencmd metrics -> node_exporter textfile collector
+After=node_exporter.service
+
+[Service]
+Type=simple
+ExecStartPre=/bin/mkdir -p /var/lib/node_exporter/textfile_collector
+ExecStart=/usr/local/bin/rpi_textfile_collector.sh prom /var/lib/node_exporter/textfile_collector 5
+Restart=on-failure
+RestartSec=3
+SupplementaryGroups=video
+
+[Install]
+WantedBy=multi-user.target

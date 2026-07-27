@@ -1,0 +1,24 @@
+# Prometheus scrape-конфиг. Запускается на мониторящей машине (не на Pi),
+# чтобы сам мониторинг не искажал измеряемую утилизацию.
+# Замените PI_IP на IP вашей Raspberry Pi (hostname -I).
+global:
+  scrape_interval: 5s        # достаточно часто, чтобы поймать момент троттлинга
+  evaluation_interval: 15s
+
+scrape_configs:
+  # Метрики инференса от llama-server --metrics.
+  # Порт 8080 проброшен с Pi через SSH-туннель на localhost:8080 этого Mac,
+  # поэтому из контейнера Prometheus адресуемся к хосту через host.docker.internal.
+  - job_name: llamacpp
+    metrics_path: /metrics
+    static_configs:
+      - targets: ['host.docker.internal:8080']
+        labels:
+          device: rpi4
+
+  # Хост-метрики (CPU/RAM/swap/disk/net) + RPi-метрики из textfile collector (rpi_*)
+  - job_name: node_rpi
+    static_configs:
+      - targets: ['192.168.0.120:9100']
+        labels:
+          device: rpi4

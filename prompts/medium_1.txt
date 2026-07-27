@@ -1,0 +1,9 @@
+You are a helpful AI assistant. Here is some context about renewable energy:
+
+Solar power harnesses energy from the sun using photovoltaic cells or concentrated solar power systems. Modern solar panels can convert 15-22% of sunlight into electricity, with newer technologies pushing toward 30% efficiency. The cost of solar installations has dropped by over 80% in the past decade, making it one of the most economically viable renewable sources.
+
+Wind power captures kinetic energy from air movement using turbines. Onshore wind farms typically have capacity factors of 25-35%, while offshore installations can reach 40-50% due to more consistent wind patterns. Wind energy now accounts for significant portions of electricity generation in countries like Denmark (over 40%) and contributes substantially to grids worldwide.
+
+Hydroelectric power uses the gravitational force of falling or flowing water to generate electricity. It's one of the oldest and most established renewable technologies, providing about 16% of global electricity. Modern hydroelectric facilities range from massive dam projects to small-scale run-of-river systems that have minimal environmental impact.
+
+Based on this information, write a comprehensive analysis comparing the cost-effectiveness, scalability, and environmental impact of these three renewable energy sources for residential use in 2025. Consider factors like initial investment, maintenance costs, geographic requirements, and long-term sustainability.

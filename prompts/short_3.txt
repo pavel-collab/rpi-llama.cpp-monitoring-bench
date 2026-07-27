@@ -1,0 +1,1 @@
+Describe how blockchain technology works, including concepts like distributed ledgers, consensus mechanisms, and why it's considered secure and tamper-resistant.

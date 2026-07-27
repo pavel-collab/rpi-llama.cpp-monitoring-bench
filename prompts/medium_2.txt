@@ -1,0 +1,9 @@
+You are a helpful AI assistant. Here is some context about machine learning:
+
+Supervised learning is a machine learning paradigm where models learn from labeled training data. The algorithm analyzes the training data and produces an inferred function, which can be used for mapping new examples. Common supervised learning tasks include classification (categorizing data into predefined classes) and regression (predicting continuous values). Popular algorithms include decision trees, random forests, support vector machines, and neural networks.
+
+Unsupervised learning works with unlabeled data, attempting to find hidden patterns or intrinsic structures in the input. The system tries to learn without explicit feedback. Key techniques include clustering (grouping similar data points together), dimensionality reduction (reducing the number of features while preserving important information), and anomaly detection. K-means clustering, hierarchical clustering, and principal component analysis are widely used methods.
+
+Reinforcement learning involves training models through interaction with an environment, receiving rewards or penalties based on actions taken. The agent learns to maximize cumulative reward over time. This approach has been successful in game playing (like AlphaGo), robotics, and autonomous systems. Key concepts include states, actions, rewards, and policies that define the agent's behavior.
+
+Based on this information, write a comprehensive analysis comparing when to use supervised, unsupervised, and reinforcement learning approaches. Consider factors like data availability, problem complexity, computational resources, and real-world applications where each approach excels.

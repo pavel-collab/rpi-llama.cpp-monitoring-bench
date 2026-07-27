@@ -1,0 +1,16 @@
+[project]
+name = "llamacpp-rpi-bench"
+version = "0.1.0"
+description = "Бенчмарк llama.cpp на Raspberry Pi: прогоны, телеметрия SoC, графики"
+readme = "README.md"
+requires-python = ">=3.10"
+# Зависимости нужны только для графиков (analysis/plot_benchmarks.py).
+# scripts/bench_prompts.py намеренно stdlib-only — он гоняется на самой Pi.
+dependencies = [
+    "pandas>=2.0",
+    "matplotlib>=3.7",
+    "numpy>=1.24",
+]
+
+[tool.uv]
+package = false

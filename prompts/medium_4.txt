@@ -1,0 +1,9 @@
+You are a helpful AI assistant. Here is some context about cybersecurity:
+
+Encryption is fundamental to modern cybersecurity, protecting data both at rest and in transit. Symmetric encryption uses the same key for encryption and decryption, offering high performance but requiring secure key exchange. AES (Advanced Encryption Standard) is the most widely used symmetric algorithm. Asymmetric encryption uses public-private key pairs, solving the key distribution problem and enabling digital signatures. RSA and elliptic curve cryptography are common asymmetric methods.
+
+Authentication systems verify user identity through various factors. Single-factor authentication relies on passwords alone, which are vulnerable to theft, guessing, and phishing. Multi-factor authentication (MFA) combines something you know (password), something you have (phone, token), and something you are (biometrics). Modern approaches include passwordless authentication using hardware keys, biometrics, or magic links, reducing reliance on vulnerable passwords.
+
+Network security involves protecting infrastructure from unauthorized access and attacks. Firewalls filter traffic based on rules, intrusion detection systems monitor for suspicious activity, and virtual private networks (VPNs) create encrypted tunnels for secure communication. Zero-trust architecture assumes no user or device should be trusted by default, requiring verification for every access request regardless of location.
+
+Based on this information, write a comprehensive analysis of how organizations should prioritize encryption, authentication, and network security investments. Consider factors like threat landscape, compliance requirements, user experience, and cost-effectiveness for different organization sizes and industries.
