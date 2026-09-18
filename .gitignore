@@ -1,6 +1,6 @@
 .venv/
 __pycache__/
-results/*.csv
-results/*.log
+results*
 plots/*.png
 .DS_Store
+graphify-out

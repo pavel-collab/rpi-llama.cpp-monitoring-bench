@@ -21,6 +21,7 @@ from __future__ import annotations
 import argparse
 import glob
 import os
+import re
 
 import matplotlib.pyplot as plt
 import matplotlib.ticker as mticker
@@ -74,6 +75,24 @@ plt.rcParams.update({
 
 # ────────────────────────────── загрузка данных ─────────────────────────────
 
+def variant_of(path: str, df: pd.DataFrame) -> str | None:
+    """Метка варианта из имени файла: benchmark_results_<variant>_<model>_...
+
+    В прогонах до 2026-08 на этом месте стояло имя устройства (RPi4B-4GB) —
+    тогда варианта нет. В прогонах серии E5–E8 там тег эксперимента
+    (e5-peak, e6-mlock, e8-taskset), и без него разные конфигурации одной
+    и той же модели слились бы в одну серию на графике.
+    """
+    name = os.path.basename(path)
+    m = re.match(r"benchmark_results_([^_]+)_", name)
+    if not m:
+        return None
+    tag = m.group(1)
+    if "device" in df.columns and (df["device"].astype(str) == tag).any():
+        return None
+    return tag
+
+
 def load_data(results_dir: str) -> pd.DataFrame:
     """Загружает и объединяет CSV бенчмарков (файлы телеметрии пропускаются)."""
     files = [f for f in sorted(glob.glob(os.path.join(results_dir, "*.csv")))
@@ -85,6 +104,7 @@ def load_data(results_dir: str) -> pd.DataFrame:
         df = pd.read_csv(f)
         if "prompt_type" not in df.columns:      # не наш формат (например, sweep-*.csv)
             continue
+        df["variant"] = variant_of(f, df)
         frames.append(df)
     if not frames:
         raise SystemExit(f"В {results_dir!r} нет CSV в формате bench_prompts/llm_benches.")
@@ -102,7 +122,7 @@ def load_telemetry(results_dir: str) -> pd.DataFrame | None:
     return df if not df.empty else None
 
 
-def add_series(df: pd.DataFrame) -> pd.DataFrame:
+def add_series(df: pd.DataFrame, include_threads: bool = True) -> pd.DataFrame:
     """Метка серии: модель + (устройство) + (бэкенд) + (потоки), если они различаются.
 
     Один и тот же GGUF на 2 и на 4 потоках — это два разных эксперимента,
@@ -114,8 +134,17 @@ def add_series(df: pd.DataFrame) -> pd.DataFrame:
         parts.append(df["device"].astype(str))
     if "backend" in df.columns and df["backend"].notna().any() and df["backend"].nunique() > 1:
         parts.append(df["backend"].astype(str))
-    if "threads" in df.columns and df["threads"].notna().any() and df["threads"].nunique() > 1:
-        parts.append(df["threads"].astype("Int64").astype(str) + "t")
+    if "variant" in df.columns and df["variant"].notna().any() and df["variant"].nunique() > 1:
+        parts.append(df["variant"].fillna("базовый").astype(str))
+    if "ctx_size" in df.columns and df["ctx_size"].notna().any() and df["ctx_size"].nunique() > 1:
+        ctx = "ctx" + df["ctx_size"].astype("Int64").astype(str)
+        parts.append(ctx.mask(df["ctx_size"].isna(), "ctx?"))
+    if (include_threads and "threads" in df.columns
+            and df["threads"].notna().any() and df["threads"].nunique() > 1):
+        # в волнах до 2026-08-01 колонка -t не писалась: такие прогоны нельзя
+        # молча смешивать с остальными, поэтому они получают отдельную метку
+        thr = df["threads"].astype("Int64").astype(str) + "t"
+        parts.append(thr.mask(df["threads"].isna(), "-t не записан"))
     if len(parts) == 1:
         df = df.copy()
         df["series"] = parts[0]
@@ -323,7 +352,10 @@ def threads_scaling(df: pd.DataFrame, out_dir: str) -> None:
         return
     d = df[df["threads"].notna()].copy()
     d["threads"] = d["threads"].astype(int)
-    models = sorted(d["model"].unique())
+    # число потоков здесь — ось X, поэтому в метку конфигурации оно не входит:
+    # иначе сборки cpu и blis слились бы в одну кривую и усреднились между собой
+    d = add_series(d, include_threads=False)
+    models = sorted(d["series"].unique())
     colors = make_palette(models)
     prompts = order_prompts(d["prompt_type"])
 
@@ -334,7 +366,7 @@ def threads_scaling(df: pd.DataFrame, out_dir: str) -> None:
     ]):
         for model in models:
             for j, p in enumerate(prompts):
-                sub = (d[(d["model"] == model) & (d["prompt_type"] == p)]
+                sub = (d[(d["series"] == model) & (d["prompt_type"] == p)]
                        .groupby("threads")[col].mean().sort_index())
                 if sub.empty:
                     continue
@@ -347,10 +379,21 @@ def threads_scaling(df: pd.DataFrame, out_dir: str) -> None:
         ax.set_xlabel("Потоков (-t)")
         ax.set_ylabel(ylabel)
         ax.xaxis.set_major_locator(mticker.MaxNLocator(integer=True))
-        ax.legend(fontsize=8)
+
+    # при сравнении двух сборок линий набирается дюжина: легенда внутри осей
+    # начинает закрывать данные, поэтому выносим её под фигуру одним блоком
+    handles, labels = axes[0].get_legend_handles_labels()
+    if len(labels) > 6:
+        fig.legend(handles, labels, fontsize=8, ncol=3,
+                   loc="upper center", bbox_to_anchor=(0.5, 0.06))
+        bottom = 0.08 if len(labels) <= 12 else 0.14
+    else:
+        for ax in axes:
+            ax.legend(fontsize=8)
+        bottom = 0.0
 
     fig.suptitle("Масштабирование по числу потоков", fontsize=15, fontweight="bold")
-    fig.tight_layout(rect=(0, 0, 1, 0.95))
+    fig.tight_layout(rect=(0, bottom, 1, 0.95))
     save(fig, out_dir, "threads_scaling.png", "график по потокам")
 
 
